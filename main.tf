@@ -53,5 +53,12 @@ resource "aws_acmpca_certificate_authority" "acmpca_certificate_authorities" {
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 

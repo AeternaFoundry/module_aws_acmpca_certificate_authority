@@ -39,6 +39,8 @@ Optional:
         - ocsp_configuration (optional, block):
             - enabled (required)
             - ocsp_custom_cname (optional)
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
@@ -82,6 +84,9 @@ EOT
         enabled           = bool
         ocsp_custom_cname = optional(string)
       }))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
     }))
   }))
   validation {
